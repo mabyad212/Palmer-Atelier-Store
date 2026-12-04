@@ -81,7 +81,13 @@ const translations = {
         cartEmpty: "Votre panier est vide.",
         cartTitle: "Votre panier",
         total: "Total",
-        continue: "Continuez vos achats"
+        continue: "Continuez vos achats",
+        jellabaName: "Palmer Atlas Jellaba",
+        jellabaSubtitle: "L’élégance marocaine, revisitée avec sobriété.",
+        jellabaSizeLabel: "Taille",
+        jellabaSizeGuide: "S · M · L · XL · XXL",
+        addJellabaToCart: "Ajouter au panier",
+        jellabaBenefit: "✓ Une pièce inspirée du patrimoine marocain"
     },
 
     en: {
@@ -119,7 +125,13 @@ const translations = {
         cartEmpty: "Your cart is empty.",
         cartTitle: "Your shopping cart",
         total: "Total",
-        continue: "Continue shopping"
+        continue: "Continue shopping",
+        jellabaName: "Palmer Atlas Jellaba",
+        jellabaSubtitle: "Moroccan elegance, reimagined with understated refinement.",
+        jellabaSizeLabel: "Select size",
+        jellabaSizeGuide: "S · M · L · XL · XXL",
+        addJellabaToCart: "Add to cart",
+        jellabaBenefit: "✓ A piece inspired by Moroccan heritage"
     }
 };
 
@@ -390,7 +402,7 @@ document.getElementById("addJellabaToCart").addEventListener("click", () => {
     saveCart();
     updateCartCounter();
     document.getElementById("jellabaCartMessage").textContent =
-        "Jellaba ajoutée au panier !";
+        currentLanguage === "fr" ? "Jellaba ajoutée au panier !" : "Jellaba added to cart!";
 });
 
 // =========================================
