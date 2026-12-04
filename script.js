@@ -148,13 +148,13 @@ function loadCart() {
             const parsed = JSON.parse(saved);
 
             if (Array.isArray(parsed)) {
-                cart = parsed.filter(item =>
-                    item.name === PRODUCT.name &&
-                    colors[item.color] &&
-                    availableSizes.includes(item.size) &&
-                    Number.isInteger(item.quantity) &&
-                    item.quantity > 0
-                );
+                cart = parsed.filter(item => {
+                    const isTracksuit = item.name === PRODUCT.name && colors[item.color] && availableSizes.includes(item.size);
+                    const isJellaba = item.name === "Palmer Atlas Jellaba" && item.color === "Sand" && availableSizes.includes(item.size);
+                    return (isTracksuit || isJellaba) &&
+                        Number.isInteger(item.quantity) &&
+                        item.quantity > 0;
+                });
             }
         }
     } catch (error) {
@@ -352,6 +352,46 @@ function addToCart() {
 }
 
 document.getElementById("addToCart").addEventListener("click", addToCart);
+
+
+// =========================================
+// PALMER ATLAS JELLABA
+// =========================================
+
+let selectedJellabaSize = "M";
+
+document.querySelectorAll(".jellaba-size-option").forEach(button => {
+    button.addEventListener("click", () => {
+        selectedJellabaSize = button.dataset.jellabaSize;
+        document.querySelectorAll(".jellaba-size-option").forEach(item => {
+            item.classList.toggle("active", item === button);
+        });
+    });
+});
+
+document.getElementById("addJellabaToCart").addEventListener("click", () => {
+    const existingItem = cart.find(item =>
+        item.name === "Palmer Atlas Jellaba" &&
+        item.size === selectedJellabaSize
+    );
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            name: "Palmer Atlas Jellaba",
+            price: 599,
+            color: "Sand",
+            size: selectedJellabaSize,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    updateCartCounter();
+    document.getElementById("jellabaCartMessage").textContent =
+        "Jellaba ajoutée au panier !";
+});
 
 // =========================================
 // CART COUNTER
