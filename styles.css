@@ -293,3 +293,14 @@ footer{padding:34px 6%;flex-direction:column;text-align:center}}
     }
 }
 
+
+
+/* PALMER ATLAS JELLABA — COLLECTION ADDITION */
+.jellaba-section{margin:105px auto 0;padding-top:82px;border-top:1px solid var(--border)}
+.jellaba-image{background:#E8E1D6}
+.jellaba-image img{object-fit:cover;object-position:center 24%}
+.image-credit{margin-top:10px;color:var(--muted);font-size:9px;line-height:1.6}
+.image-credit a{text-decoration:underline;text-underline-offset:2px}
+.jellaba-size-option{height:47px;border:1px solid var(--border);background:transparent;color:var(--black);font-size:11px;transition:background .2s,color .2s}
+.jellaba-size-option:hover,.jellaba-size-option.active{border-color:var(--black);background:var(--black);color:white}
+@media(max-width:650px){.jellaba-section{margin-top:70px;padding-top:55px}}
